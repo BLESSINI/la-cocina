@@ -205,20 +205,20 @@ content:
             type: text
 
       - name: descuento
-        label: Banner de descuento (50%)
+        label: Banner de descuento (50%) para Exclusiva, A medida y Mix & Master
         type: object
         fields:
           - name: activo
             label: Descuento activo
             type: boolean
-            description: "Al prenderlo aparece el banner rojo y bajan solos los precios de todas las licencias. Si el 2x1 también está prendido, la Exclusiva sigue a su precio normal con 2x1."
+            description: "Al prenderlo aparece el banner rojo y bajan los precios de la Licencia Exclusiva, los beats a medida y Mix & Master. Mientras esté prendido, el 2x1 no se muestra ni se aplica."
           - name: porcentaje
             label: Porcentaje de descuento
             type: number
           - name: texto
             label: Texto del banner (opcional)
             type: string
-            description: "Ej. Solo hasta el domingo. Si lo dejas vacío dice: En todas las licencias de los beats."
+            description: "Ej. Solo hasta el domingo. Si lo dejas vacío dice: En Licencia Exclusiva, Beats a medida y Mix & Master."
 
       - name: secciones
         label: Secciones de la carta

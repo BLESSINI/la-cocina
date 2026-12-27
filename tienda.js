@@ -16,11 +16,12 @@ const bonito = n => { n = String(n).trim(); return n.length > 3 && n === n.toUpp
 
 const C = Object.assign({}, window.CONFIG_TECNICO || {}, { paypal: P.paypal || "https://paypal.me/HEYBLESS", ig: R.instagram || "prod.bless",
   pct: +(P.comisionPorcentaje ?? 0.054), fija: +(P.comisionFija ?? 0.30) });
-// descuento (se prende y apaga en Pages CMS). Si el 2x1 está prendido, la Exclusiva va con 2x1 y no con descuento
+// descuento solo para la Exclusiva, los beats a medida y Mix & Master (se prende y apaga en Pages CMS). Mientras está prendido, el 2x1 descansa
 const DESC = T.descuento && T.descuento.activo && +T.descuento.porcentaje > 0 && +T.descuento.porcentaje < 100 ? { ...T.descuento, pct: +T.descuento.porcentaje } : null;
-const rebaja = l => DESC && !(l.exclusiva && T.promo && T.promo.activa) ? Math.round(+l.precio * (100 - DESC.pct)) / 100 : +l.precio;
+const mitad = n => DESC ? Math.round(n * (100 - DESC.pct)) / 100 : n;
+const rebaja = l => l.exclusiva ? mitad(+l.precio) : +l.precio;
 const LIC = (T.licencias || []).map(l => ({ ...l, precio: rebaja(l), antes: rebaja(l) < +l.precio ? +l.precio : 0, archivos: [].concat(l.archivos || ["mp3"]).map(a => String(a).toUpperCase()), incluye: l.incluye || [] }));
-const PROMO = T.promo && T.promo.activa ? T.promo : null;
+const PROMO = T.promo && T.promo.activa && !DESC ? T.promo : null;
 const BEATS = (BEATS_JSON || []).filter(b => b && b.nombre).map((b, i) => ({ ...b, key: "b" + i, id: b.id || slug(b.nombre), nombre: bonito(b.nombre), bpm: b.bpm ? +b.bpm : "", tags: (b.tags || []).filter(Boolean), onda: ONDAS[b.audio], audio: asset(b.audio) }));
 const VENTA = BEATS.filter(b => !b.vendido).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 const KITS = (KITS_JSON || []).filter(k => k && k.nombre).map((k, i) => ({ ...k, id: k.id || slug(k.nombre), precio: +k.precio, portada: asset(k.portada), artes: (k.artes || []).map(asset).filter(Boolean),
@@ -114,10 +115,11 @@ const lic = l => `<div class="lic"><div class="nm">${esc(corto(l))}</div><ul>${l
 function pintarInicio() {
   $("#lic").innerHTML = (PROMO ? `<div class="promo rv"><b>${esc(PROMO.titulo)}</b><p>${esc(PROMO.lema)}</p><small>${esc(PROMO.detalle)}</small></div>` : "") +
     `<div class="lic-grid rv"><div class="lic-group"><div><h3>Licencia no exclusiva</h3><div class="lic-cols">${LIC.filter(l => !l.exclusiva).map(lic).join("")}</div></div></div>
-     <div class="lic-group exc">${ESTRELLA(PROMO ? "2x1" : "Única<br>venta")}<div><h3>Licencia exclusiva</h3>${LIC.filter(l => l.exclusiva).map(lic).join("")}</div></div></div>`;
+     <div class="lic-group exc">${ESTRELLA(DESC ? `${DESC.pct}%` : PROMO ? "2x1" : "Única<br>venta")}<div><h3>Licencia exclusiva</h3>${LIC.filter(l => l.exclusiva).map(lic).join("")}</div></div></div>`;
+  const desde = n => `Desde ${DESC ? `<s>${usd(n)}</s> ` : ""}${usd(mitad(n))}`;
   const cotiza = `<div class="ac"><a class="btn" href="${IG}" target="_blank" rel="noopener">Cotizar por Instagram</a></div>`;
-  $("#medida").innerHTML = `<div class="im rv">${WORKS.map(tema).join("")}</div><div class="rv"><h2>Beats a medida</h2><p class="pr">Desde ${usd(+PERS.desde || 0)}</p><p>Un beat hecho desde cero para tu canción.</p><p class="nota">${esc(seguido(PERS.incluye || []))}.</p>${cotiza}</div>`;
-  $("#mix").innerHTML = `<div class="im rv">${MIXW.map(tema).join("")}</div><div class="rv"><h2>Mix &amp; Master</h2>${+MM.desde ? `<p class="pr">Desde ${usd(+MM.desde)}</p>` : ""}<p>${esc(MM.descripcion || "")}</p><p class="nota">${esc(seguido(MM.incluye || []))}.</p>${cotiza}</div>`;
+  $("#medida").innerHTML = `<div class="im rv">${WORKS.map(tema).join("")}</div><div class="rv"><h2>Beats a medida</h2><p class="pr">${desde(+PERS.desde || 0)}</p><p>Un beat hecho desde cero para tu canción.</p><p class="nota">${esc(seguido(PERS.incluye || []))}.</p>${cotiza}</div>`;
+  $("#mix").innerHTML = `<div class="im rv">${MIXW.map(tema).join("")}</div><div class="rv"><h2>Mix &amp; Master</h2>${+MM.desde ? `<p class="pr">${desde(+MM.desde)}</p>` : ""}<p>${esc(MM.descripcion || "")}</p><p class="nota">${esc(seguido(MM.incluye || []))}.</p>${cotiza}</div>`;
   const k = KITS[0]; $("#kits").hidden = !k;
   if (k) $("#kit").innerHTML = `<div class="im rv"><img src="${esc(k.portada)}" alt="Portada de ${esc(k.nombre)}" loading="lazy" width="900" height="900"></div><div class="rv"><h2>Drum Kit</h2><p class="pr">${esc(k.nombre)}, ${usd(k.precio)}</p><p>${esc(k.descripcion || "")}</p><div class="ac"><button class="btn" data-kit="${esc(k.id)}">Comprar</button><a class="btn claro" href="drumkits.html">Escuchar los sonidos</a></div></div>`;
   const res = (T.resenas || []).filter(r => r && r.texto && !r.oculta), una = r => `<figure class="rv${r.texto.length < 170 ? " corta" : ""}"><blockquote>${esc(r.texto)}</blockquote><figcaption><b>${esc(r.nombre)}</b><a href="https://instagram.com/${esc(r.usuario)}" target="_blank" rel="noopener">@${esc(r.usuario)}</a></figcaption></figure>`;
@@ -184,7 +186,7 @@ function titulo() {
   const W = h.parentNode.clientWidth, tope = movil.matches ? (l.length > 1 ? 76 : 118) : l.length > 1 ? 122 : 205;
   h.style.fontSize = Math.floor(Math.min(tope, W * .95 / Math.max(...l.map(an)))) + "px";
 }
-const op = (l, on) => `<button class="op" data-lic="${esc(l.id)}" aria-pressed="${on}"><span><b>${esc(corto(l))}</b><small>${esc(resumen(l))}</small></span>${l.exclusiva && PROMO ? ESTRELLA("2x1") : ""}<strong>${tacha(l)}${usd(l.precio)}</strong></button>`;
+const op = (l, on) => `<button class="op" data-lic="${esc(l.id)}" aria-pressed="${on}"><span><b>${esc(corto(l))}</b><small>${esc(resumen(l))}</small></span>${l.exclusiva && (DESC || PROMO) ? ESTRELLA(DESC ? `${DESC.pct}%` : "2x1") : ""}<strong>${tacha(l)}${usd(l.precio)}</strong></button>`;
 const resumen = l => l.exclusiva ? "Solo tuyo" + (PROMO && REMATE.length ? ", con un beat de regalo" : "") : l.archivos.join(" y ") + (l.stems ? ", más stems" : "") + (l.incluye.some(i => /no monetiz/i.test(i)) ? ", no monetizable" : ", monetizable");
 const pagoTxt = l => { const t = total(l.precio); return `<b>${usd2(t)}</b><small>Con ${usd2(t - l.precio)} de comisión PayPal</small>`; };
 function verBeat(b) {
@@ -350,8 +352,8 @@ addEventListener("hashchange", () => { if (abierta()) cerrar(); ruta(); });
 /* ---------- arranque ---------- */
 if (DESC && PAGE === "inicio") {
   const d = document.createElement("div"); d.className = "oferta"; d.setAttribute("role", "note");
-  d.innerHTML = `<b>${DESC.pct}% de descuento</b><span>${esc(DESC.texto || "En todas las licencias de los beats.")}${PROMO ? " La Exclusiva va con 2x1." : ""}</span>`;
-  document.body.prepend(d); document.body.classList.add("rebajas");
+  d.innerHTML = `<b>${DESC.pct}% de descuento</b><span>${esc(DESC.texto || "En Licencia Exclusiva, Beats a medida y Mix & Master.")}</span>`;
+  document.body.prepend(d);
 }
 $("#anio").textContent = new Date().getFullYear();
 $("#redes").innerHTML = [["Instagram", "https://instagram.com/" + C.ig], ["Spotify", R.spotify], ["YouTube", R.youtube]].filter(x => x[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("");
