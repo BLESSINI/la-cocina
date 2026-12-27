@@ -1,15 +1,64 @@
 {
   "promo": {
-    "activa": true,
+    "activa": false,
     "titulo": "2x1 en Exclusivas",
     "lema": "Pide una exclusiva y el segundo plato va por cuenta de la casa.",
     "detalle": "Compra la Licencia Exclusiva de un beat y elige de regalo un beat del Remate del Chef (WAV sin tag, venta como productor fantasma)."
   },
   "descuento": {
-    "activo": false,
-    "porcentaje": 50,
-    "texto": ""
+    "activo": true,
+    "porcentaje": 50
   },
+  "secciones": [
+    {
+      "nombre": "De la casa",
+      "descripcion": "Reggaeton Old School y Hip Hop",
+      "generos": [
+        "Reggaeton Old School",
+        "Hip Hop"
+      ]
+    },
+    {
+      "nombre": "Platos fuertes",
+      "descripcion": "Reggaeton y Electroflow",
+      "generos": [
+        "Reggaeton",
+        "Electroflow"
+      ]
+    },
+    {
+      "nombre": "Picantes",
+      "descripcion": "Trap, Jerk, Hoodtrap y más",
+      "generos": [
+        "Trap",
+        "Jerk",
+        "Hoodtrap",
+        "Crank",
+        "Detroit",
+        "Plug",
+        "Sexy Drill",
+        "Jersey Club",
+        "Funk do Brasil"
+      ]
+    },
+    {
+      "nombre": "A fuego lento",
+      "descripcion": "Suaveton y R&B",
+      "generos": [
+        "Suaveton",
+        "RnB"
+      ]
+    },
+    {
+      "nombre": "Frescos",
+      "descripcion": "Afrobeat, Dancehall y Afrodembow",
+      "generos": [
+        "Afrobeat",
+        "Dancehall",
+        "Afrodembow"
+      ]
+    }
+  ],
   "licencias": [
     {
       "id": "basica",
@@ -295,55 +344,5 @@
     "comisionPorcentaje": 0.054,
     "comisionFija": 0.3,
     "tipoCambioRespaldo": 3.8
-  },
-  "secciones": [
-    {
-      "nombre": "De la casa",
-      "descripcion": "Reggaeton Old School y Hip Hop",
-      "generos": [
-        "Reggaeton Old School",
-        "Hip Hop"
-      ]
-    },
-    {
-      "nombre": "Platos fuertes",
-      "descripcion": "Reggaeton y Electroflow",
-      "generos": [
-        "Reggaeton",
-        "Electroflow"
-      ]
-    },
-    {
-      "nombre": "Picantes",
-      "descripcion": "Trap, Jerk, Hoodtrap y más",
-      "generos": [
-        "Trap",
-        "Jerk",
-        "Hoodtrap",
-        "Crank",
-        "Detroit",
-        "Plug",
-        "Sexy Drill",
-        "Jersey Club",
-        "Funk do Brasil"
-      ]
-    },
-    {
-      "nombre": "A fuego lento",
-      "descripcion": "Suaveton y R&B",
-      "generos": [
-        "Suaveton",
-        "RnB"
-      ]
-    },
-    {
-      "nombre": "Frescos",
-      "descripcion": "Afrobeat, Dancehall y Afrodembow",
-      "generos": [
-        "Afrobeat",
-        "Dancehall",
-        "Afrodembow"
-      ]
-    }
-  ]
+  }
 }
