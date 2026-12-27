@@ -79,7 +79,8 @@ function cuenta() {
     <div class="campo"><label class="acepta"><input type="checkbox" id="f-ok"${M.ok ? " checked" : ""} aria-describedby="e-ok"><span>Acepto los términos del remate: venta exclusiva, WAV sin tag, sin stems y sin devoluciones.</span></label><em id="e-ok" role="alert"></em></div>
     <div class="pasos"><p>1. Paga en PayPal, el monto ya va puesto. En la nota escribe tu código <span class="codigo">${code}</span>.</p><a class="btn" id="a-pp" href="${esc(C.paypal.replace(/\/+$/, ""))}/${t.toFixed(2)}USD" target="_blank" rel="noopener" data-paypal>Pagar $${t.toFixed(2)} en PayPal</a>
     <p>2. Cuando hayas pagado, avísanos aquí para preparar tu pedido.</p><button class="btn claro" id="a-ya" data-enviar>Ya pagué, enviar pedido</button></div>
-    <p class="chico">¿Pagas en soles? <a href="${IG}" target="_blank" rel="noopener">Escríbeme por Instagram</a>.</p>`;
+    <p class="chico">¿Pagas en soles? <a href="${IG}" target="_blank" rel="noopener">Escríbeme por Instagram</a>.</p>
+    <p class="chico">Revisa también los <a href="terminos.html" target="_blank">términos y privacidad</a>.</p>`;
   [["f-nombre", "nombre"], ["f-artista", "artista"], ["f-correo", "correo"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { M[k] = e.target.value.trim(); marcar(id, ""); }));
   $("#f-ok").addEventListener("change", e => { M.ok = e.target.checked; marcar("f-ok", ""); });
   abrir();

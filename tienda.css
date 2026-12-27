@@ -343,3 +343,7 @@ h2,.h2,.svc h2,.gen h2,.masb h2{font-size:54px}
 }
 @media (min-width:861px) and (max-width:1100px){.carta{--w:min(820px,calc(100cqw - 80px))}.wrap{padding:0 28px}.nav{gap:22px}.todos{grid-template-columns:200px minmax(0,1fr);gap:36px}.dos{column-gap:28px}.beat{gap:44px}.svc,.kit{gap:44px}.lic-grid{grid-template-columns:1fr}.exc>.estrella{right:-8px}.exc{margin-top:26px}.svc h2{font-size:58px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none;filter:none}}
+
+/* términos */
+.pie small a{display:inline-block;padding:12px 0}
+.legal{max-width:760px;padding-bottom:40px}.legal section{padding:26px 0;border-top:1px solid var(--linea)}.legal h2{font-family:inherit;font-size:24px;font-weight:900;line-height:1.2;margin-bottom:12px}.legal p{font-size:17px;line-height:1.6;margin-top:10px}.legal .nota{padding-top:22px;border-top:1px solid var(--linea)}
