@@ -2,15 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hKwjqKKO4Ojd3++mbRgRwm4qcqVYV7Xxy5NjWGaQfZw=' https://www.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://*.paypal.com; frame-src https://*.paypal.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://*.paypal.com; frame-src https://*.paypal.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <title>Remate del Chef · La Cocina — HEY BLESS!</title>
 <meta name="description" content="Remate del Chef: beats exclusivos a $15 cada uno y 3x4. Solo WAV sin tag. Prod. HEY BLESS!">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Remate del Chef — HEY BLESS!">
@@ -18,162 +15,41 @@
 <meta property="og:image" content="https://blessini.github.io/la-cocina/img/og.jpg">
 <meta property="og:url" content="https://blessini.github.io/la-cocina/remate.html">
 <meta name="twitter:card" content="summary_large_image">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hb-anim");setTimeout(function(){document.documentElement.classList.add("hb-ready")},1500)}</script>
-<link rel="stylesheet" href="styles.css?v=6">
-<style>
-.board{--chalk:#e6e3d9;max-width:520px;margin:34px auto 0;background:#2e3631;border:10px solid #5a3e26;border-radius:4px;padding:30px 22px 26px;color:var(--chalk);text-align:center;font-family:"Josefin Sans",sans-serif;font-weight:300;text-shadow:0 0 1px rgba(230,227,217,.5);box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
-.board .cap{letter-spacing:.24em;text-transform:uppercase}
-.board .sc{font-family:var(--script);font-weight:400}
-.board button{font-family:"Josefin Sans",sans-serif;color:var(--chalk)}
-.sep{display:flex;align-items:center;gap:12px;max-width:320px;margin:18px auto;opacity:.45;font-size:10px}
-.sep::before,.sep::after{content:"";flex:1;border-top:1px solid var(--chalk)}
-.offer{display:flex;justify-content:center;align-items:center;gap:26px}
-.offer .v{width:1px;height:52px;background:rgba(230,227,217,.35)}
-.offer .big{font-size:52px;font-weight:400;line-height:1}
-.offer .pm{font-size:32px;font-weight:400;line-height:1;color:#f0c75e}
-.rl{max-width:400px;margin:0 auto}
-.ri{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;text-align:left}
-.ri .nm{letter-spacing:.14em;text-transform:uppercase;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
-.ri .mt{font-size:10.5px;opacity:.55;white-space:nowrap}
-.ri .dots{flex:1;min-width:14px;border-bottom:1px dotted rgba(230,227,217,.35);transform:translateY(-3px)}
-.ri .pr{white-space:nowrap}
-.pb{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid rgba(230,227,217,.55);display:inline-flex;align-items:center;justify-content:center}
-.pb svg{width:11px;height:11px;fill:var(--chalk)}
-.pb.on{background:var(--chalk)}.pb.on svg{fill:#2e3631}
-.add{flex:none;border:1px solid rgba(230,227,217,.55);border-radius:14px;min-width:30px;padding:3px 9px;font-size:12px}
-.add.on,.cta{background:var(--chalk)!important;color:#2e3631!important;border-color:var(--chalk)}
-.cta{border:1px solid var(--chalk);border-radius:16px;padding:7px 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-.cta.gh{background:transparent!important;color:var(--chalk)!important}
-.lnk{font-size:11px;text-decoration:underline;text-underline-offset:3px;opacity:.75;margin-top:12px}
-.f{display:block;width:100%;max-width:320px;margin:6px auto;background:transparent;border:0;border-bottom:1px solid rgba(230,227,217,.4);color:var(--chalk);font-family:"Josefin Sans",sans-serif;font-size:13px;padding:8px 2px;text-align:center;outline:0}
-.f::placeholder{color:rgba(230,227,217,.45);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-.f:focus{border-bottom-color:var(--chalk)}
-.err{color:#f0a59b;font-size:12px;min-height:16px;margin-top:8px}
-.muted{opacity:.65}
-.tc{max-width:520px;margin:14px auto 0;text-align:center;color:var(--mute)}
-.tc summary{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}
-.tc summary::-webkit-details-marker{display:none}
-.tc ol{text-align:left;font-size:12.5px;line-height:1.65;margin:12px 0 0 18px}
-.ph{padding:18px 0;font-size:13px;opacity:.7}
-@media (max-width:520px){.board{padding:24px 14px;border-width:8px}.ri .mt{display:none}.ri .nm{max-width:60%}.offer{gap:16px}.offer .big{font-size:44px}}
-.rp{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#2e3631;border-top:6px solid #5a3e26;color:#e6e3d9;font-family:"Josefin Sans",sans-serif;font-weight:300;text-shadow:0 0 1px rgba(230,227,217,.45);box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.rp[hidden]{display:none}
-.rp .in{max-width:760px;margin:0 auto;padding:10px 16px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
-.rp .pp{grid-row:span 2;width:44px;height:44px;border-radius:50%;border:1px solid #e6e3d9;display:flex;align-items:center;justify-content:center;background:#e6e3d9}
-.rp .pp svg{width:16px;height:16px;fill:#2e3631}
-.rp .top{display:flex;align-items:baseline;gap:10px;min-width:0}
-.rp .tt{letter-spacing:.16em;text-transform:uppercase;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rp .mt{font-size:11px;opacity:.55;white-space:nowrap}
-.rp .tm{margin-left:auto;font-size:11px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rp .bar{position:relative;height:18px;display:flex;align-items:center}
-.rp input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:rgba(230,227,217,.25);border-radius:2px;outline:0;position:relative;margin:0}
-.rp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#e6e3d9;cursor:pointer}
-.rp input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#e6e3d9;cursor:pointer}
-body{padding-bottom:110px}
-@media (max-width:520px){.rp .mt{display:none}}
-/* lectura y toque en celular */
-.muted{opacity:.85}
-.ri{padding:2px 0}
-.ri .nm{font-size:14px;letter-spacing:.1em}
-.ri .mt,.rp .mt,.rp .tm{font-size:12px;opacity:.8}
-.ri .pr{font-size:14px}
-.pb,.add{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
-.pb svg{width:14px;height:14px}
-.cta{min-height:44px;border-radius:22px;padding:10px 22px;font-size:13px;letter-spacing:.16em}
-a.cta{display:inline-flex!important;align-items:center}
-.lnk{font-size:13px;opacity:.9;min-height:44px;padding:0 12px;margin-top:4px}
-.f{font-size:16px;padding:11px 2px}
-.f::placeholder{font-size:13px;letter-spacing:.06em;color:rgba(230,227,217,.75)}
-.err{font-size:14px}
-.tc summary{font-size:12px;padding:15px 0}
-.tc ol{font-size:13.5px}
-@media (max-width:520px){.board .cap{letter-spacing:.1em!important}.offer .cap{white-space:nowrap}.cta{letter-spacing:.08em;padding:10px 16px}.ri{gap:8px}.ri .nm{max-width:none;flex:0 1 auto;min-width:0;letter-spacing:.06em}.ri .dots{min-width:8px}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="tienda.css?v=2">
+<link rel="stylesheet" href="pizarra.css?v=1">
+<script src="efecto.js?v=1"></script>
 </head>
 <body data-page="remate">
+<header class="cab">
+  <a href="index.html" aria-label="La Cocina, inicio"><img src="img/logo.png" alt="HEY BLESS!"></a>
+  <nav class="nav" aria-label="Menú"><a href="index.html#beats">Beats</a><a href="index.html#personalizados">A medida</a><a href="index.html#mixmaster">Mix &amp; Master</a><a href="drumkits.html">Drum Kit</a><a href="remate.html" aria-current="page">Remate</a></nav>
+</header>
 
-<div class="wrap">
-  <div class="topbar"><div class="socials" id="socials"></div></div>
-  <div class="brand">
-    <a href="index.html"><img src="img/logo.png" alt="HEY BLESS!"></a>
-    <div class="caps prod">( Prod. HEY BLESS! )</div>
+<main>
+  <div class="piz-h rv">
+    <div><h1>Remate del Chef</h1><p>Una sola copia de cada beat. Cuando alguien lo compra, se borra de la pizarra. <span id="quedan"></span></p></div>
+    <div class="piz-p"><b>$<span id="precio">15</span></b><span>cada beat<br><em>pagas 3, llevas 4</em></span></div>
   </div>
-  <nav class="menu" id="menu"></nav>
-
-  <main class="board" id="board">
-    <div class="cap" style="font-size:12px;opacity:.8">Hoy en la cocina</div>
-    <h1 class="sc" style="font-size:46px;line-height:1">Remate del Chef</h1>
-    <div class="sep" style="margin:12px auto 14px">✦</div>
-    <div class="offer">
-      <div><div class="cap" style="font-size:12px;opacity:.8">Cada beat</div><div class="big">$<span id="precio">15</span></div></div>
-      <div class="v"></div>
-      <div><div class="cap" style="font-size:12px;opacity:.8">Promo</div><div class="pm">3 x 4</div><div class="cap" style="font-size:12px;opacity:.8;margin-top:4px">Pagas 3 · llevas 4</div></div>
-    </div>
-    <div class="cap" style="font-size:12px;opacity:.8;margin-top:12px">Licencia exclusiva · WAV sin tag</div>
-    <div class="sep">✦</div>
-
-    <div id="menu-sec">
-      <div class="cap" style="font-size:12px;opacity:.8;margin-bottom:6px">El menú · <span id="quedan">…</span></div>
-      <div class="rl" id="rlist"><div class="ph">Escribiendo el menú en la pizarra…</div></div>
-      <div class="sep">✦</div>
-      <div id="cart">
-        <div class="cap" style="font-size:12px">Tu pedido · <span id="cnt">0 beats</span></div>
-        <div id="free" class="muted" style="font-size:12px;min-height:17px;margin-top:4px"></div>
-        <div class="cap" style="font-size:18px;font-weight:400;margin:6px 0 12px">Total <span id="tot">$0</span></div>
-        <button class="cta" id="go">Pedir la cuenta</button>
-        <div class="err" id="err" role="alert"></div>
-      </div>
-    </div>
-
-    <div id="pay" hidden>
-      <div class="cap" style="font-size:12px">La cuenta</div>
-      <div id="sum" class="muted" style="font-size:12px;line-height:1.7;margin:6px 0 12px"></div>
-      <input class="f" id="fn" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name">
-      <input class="f" id="fa" placeholder="Nombre artístico (opcional)" aria-label="Nombre artístico (opcional)">
-      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>No llenes este campo <input id="fweb" tabindex="-1" autocomplete="off"></label></div>
-      <input class="f" id="fe" type="email" aria-label="Tu correo, aquí llegan los WAV" placeholder="Tu correo (aquí llegan los WAV)" autocomplete="email">
-      <label style="display:block;font-size:13px;padding:10px 0;margin:6px 0"><input type="checkbox" id="fterm" style="vertical-align:-2px;margin-right:6px">Acepto los <a href="#terminos" id="vt">términos del remate</a></label>
-      <div class="muted" style="font-size:12px;margin-bottom:10px">Total con comisión de PayPal: <b style="font-weight:400" id="ptot"></b></div>
-      <a class="cta" id="pp" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">1 · Pagar con PayPal</a><br>
-      <button class="cta gh" id="sent" style="margin-top:10px">2 · Ya pagué, enviar pedido</button>
-      <div class="err" id="err2" role="alert"></div>
-      <div class="muted" style="font-size:12.5px;line-height:1.5;margin-top:6px">Pon tu código <b style="font-weight:400" id="code"></b> en la nota del pago. ¿Pagas en soles? <a id="wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</div>
-      <button class="lnk" id="back">volver al menú</button>
-    </div>
-
-    <div id="done" hidden>
-      <div class="sc" style="font-size:40px;line-height:1.1">¡Pedido recibido!</div>
-      <p style="font-size:13px;line-height:1.7;margin:10px auto 0;max-width:360px" id="donemsg"></p>
-    </div>
-  </main>
-
-  <details class="tc" id="terminos"><summary>Términos y condiciones del remate</summary><ol id="tlist">
+  <div class="marco"><div id="pizarra"><p class="nada">Escribiendo la pizarra…</p></div></div>
+  <section class="tuya rv"><h2>La canción queda a tu nombre</h2><ul id="terminos">
     <li>Los beats del Remate del Chef se venden en calidad de productor fantasma: puedes lanzar y registrar la canción como tuya sin dar créditos a HEY BLESS!.</li>
     <li>HEY BLESS! no reclama créditos, regalías, splits ni Content ID sobre la canción.</li>
     <li>Venta exclusiva: el beat se retira de la venta y no se vuelve a vender.</li>
     <li>Se entrega solo el WAV sin tag. No incluye stems ni licencia firmada; tu comprobante de pago y el correo de entrega son tu constancia de compra.</li>
     <li>No se permite revender ni redistribuir el beat como instrumental.</li>
-    <li>Por ser un producto digital, no hay devoluciones después de la entrega.</li>
-  </ol></details>
-</div>
-
-<footer>
-  <div class="wrap foot">
-    <img src="img/logo.png" alt="HEY BLESS!">
-    <div class="socials" id="socials2"></div>
-    <small>© <span id="yr"></span> HEY BLESS! — Todos los derechos reservados</small>
-  </div>
+    <li>Por ser un producto digital, no hay devoluciones después de la entrega.</li></ul></section>
+</main>
+<footer class="pie">
+  <img src="img/logo.png" alt="HEY BLESS!">
+  <nav id="redes" aria-label="Redes"></nav>
+  <small>© <span id="anio"></span> HEY BLESS!</small>
 </footer>
-
-<div class="rp" id="rp" hidden><div class="in">
-  <button class="pp" id="rp-play" aria-label="Reproducir o pausar"></button>
-  <div class="top"><span class="tt" id="rp-t"></span><span class="mt" id="rp-m"></span><span class="tm" id="rp-time">0:00 / 0:00</span></div>
-  <div class="bar"><input type="range" id="rp-seek" min="0" max="1000" step="1" value="0" aria-label="Posición del beat"></div>
-</div></div>
-
+<div class="dock" id="dock"><div class="puestos" id="puestos"></div><div class="tt"><b id="sub">$0</b><small id="aviso">Elige tus beats</small></div><button class="btn" id="pedir">Pedir</button></div>
+<div class="velo" id="velo"><div id="hoja" role="dialog" aria-modal="true" aria-label="Tu pedido" tabindex="-1"></div></div>
 <audio id="audio" preload="none"></audio>
-<script src="anim.js?v=2"></script>
 <script src="config.js?v=4"></script>
-<script src="remate.js?v=7"></script>
+<script src="pizarra.js?v=1"></script>
 </body>
 </html>

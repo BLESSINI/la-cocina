@@ -2,15 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hKwjqKKO4Ojd3++mbRgRwm4qcqVYV7Xxy5NjWGaQfZw=' https://www.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://*.paypal.com; frame-src https://*.paypal.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://open.er-api.com https://*.paypal.com; frame-src https://*.paypal.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>La Cocina — HEY BLESS!</title>
 <meta name="description" content="Catálogo de beats, licencias, beats personalizados, mix & master y drum kits. Prod. HEY BLESS!">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="La Cocina — HEY BLESS!">
@@ -18,120 +15,52 @@
 <meta property="og:image" content="https://blessini.github.io/la-cocina/img/og.jpg">
 <meta property="og:url" content="https://blessini.github.io/la-cocina/">
 <meta name="twitter:card" content="summary_large_image">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hb-anim");setTimeout(function(){document.documentElement.classList.add("hb-ready")},1500)}</script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="tienda.css?v=2">
+<script src="efecto.js?v=1"></script>
 </head>
-<body data-page="beats">
+<body data-page="inicio">
+<header class="cab">
+  <a href="index.html" aria-label="La Cocina, inicio"><img src="img/logo.png" alt="HEY BLESS!"></a>
+  <nav class="nav" aria-label="Menú"><a href="index.html#beats">Beats</a><a href="index.html#personalizados">A medida</a><a href="index.html#mixmaster">Mix &amp; Master</a><a href="drumkits.html">Drum Kit</a><a href="remate.html">Remate</a></nav>
+</header>
 
-<img id="chef" src="img/chef.png" alt="">
+<main id="inicio">
+  <div class="hero rv"><h1>La Cocina</h1><p>Beats listos para servir, sin tag y con licencia a tu nombre.</p></div>
+  <div class="carta rv" id="carta" aria-label="La carta"></div>
 
-<div class="wrap">
-  <div class="topbar"><div class="socials" id="socials"></div></div>
-  <div class="brand">
-    <a href="index.html"><img src="img/logo.png" alt="HEY BLESS!"></a>
-    <div class="caps prod">( Prod. HEY BLESS! )</div>
-  </div>
-  <nav class="menu" id="menu"></nav>
-
-  <header class="hero">
-    <h1 class="title">Catálogo de Beats</h1>
-    <div class="orn"><span>✦</span></div>
-    <div class="frame feat peek" id="featured"></div>
-  </header>
-</div>
-
-<section id="beats">
-  <div class="wrap">
-    <h2 class="title">Todos los beats</h2>
-    <div class="orn"><span>✦</span></div>
-    <div class="filters">
-      <input id="q" type="search" placeholder="Buscar beat, tag, tono…" aria-label="Buscar beats">
-      <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div>
-      <select id="sort" aria-label="Ordenar">
-        <option value="new">Más nuevos</option>
-        <option value="bpm-asc">BPM ↑</option>
-        <option value="bpm-desc">BPM ↓</option>
-        <option value="az">A–Z</option>
-      </select>
+  <section class="todos wrap" id="beats">
+    <div class="gen"><h2>Todos los beats</h2><div class="gens" id="gens" role="group" aria-label="Géneros"></div></div>
+    <div class="lista">
+      <div class="busca">
+        <label><svg viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M11.5 11.500L16 16"/></svg><input id="q" type="search" placeholder="Buscar beat" aria-label="Buscar beats" autocomplete="off" enterkeyhint="search"></label>
+        <select id="orden" aria-label="Ordenar"><option value="">Por género</option><option value="new">Más nuevos</option><option value="bpm-asc">BPM, menor</option><option value="bpm-desc">BPM, mayor</option><option value="az">A–Z</option></select>
+      </div>
+      <div id="lista" aria-live="polite"></div>
     </div>
-    <div class="frame list peek" id="list"></div>
-  </div>
-</section>
+  </section>
 
-<section id="licencias">
-  <div class="wrap">
-    <h2 class="title">Licencias</h2>
-    <div class="orn"><span>✦</span></div>
-    <div id="promo"></div>
-    <div class="lic-grid">
-      <div class="frame lic-group peek"><span class="caps">Licencia no exclusiva</span><div class="lic-cols" id="lic-ne"></div></div>
-      <div class="frame lic-group excl peek" id="lic-ex-wrap"><span class="caps">Licencia exclusiva</span><div id="lic-ex"></div></div>
-    </div>
-    <p class="fine">Los beats de catálogo contienen términos y condiciones que se detallan en el acuerdo de licencia, el cual se entrega con tus datos una vez realizada la compra del beat deseado.</p>
-  </div>
-</section>
+  <section class="licencias" id="licencias"><div class="wrap"><h2 class="rv">Licencias</h2><div id="lic"></div>
+    <p class="nota">Los beats de catálogo contienen términos y condiciones que se detallan en el acuerdo de licencia, el cual se entrega con tus datos una vez realizada la compra del beat deseado.</p></div></section>
 
-<section id="personalizados">
-  <div class="wrap"><div class="frame custom peek" id="custom"></div></div>
-</section>
-
-<section id="mixmaster">
-  <div class="wrap">
-    <h2 class="title">Mix &amp; Master</h2>
-    <div class="orn"><span>✦</span></div>
-    <div class="frame custom peek" id="mix"></div>
-  </div>
-</section>
-
-<section id="resenas">
-  <div class="wrap">
-    <h2 class="title">Reseñas de la casa</h2>
-    <div class="orn"><span>✦</span></div>
-    <p class="fine" style="margin:-14px auto 30px;font-size:13px">Lo que dicen los artistas que ya probaron la receta.</p>
-    <div class="reviews" id="resenas-grid"></div>
-  </div>
-</section>
-
-<section id="como">
-  <div class="wrap">
-    <h2 class="title">Cómo comprar</h2>
-    <div class="orn"><span>✦</span></div>
-    <div class="steps" id="pasos"></div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <h2 class="title">Preguntas frecuentes</h2>
-    <div class="orn"><span>✦</span></div>
-    <div class="frame faq peek" id="faq-list"></div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot">
-    <img src="img/logo.png" alt="HEY BLESS!">
-    <div class="socials" id="socials2"></div>
-    <small>© <span id="yr"></span> HEY BLESS! — Todos los derechos reservados</small>
-  </div>
+  <section id="personalizados"><div class="wrap svc temas" id="medida"></div></section>
+  <section id="mixmaster"><div class="wrap svc temas inv" id="mix"></div></section>
+  <section id="kits"><div class="wrap svc" id="kit"></div></section>
+  <section class="centro" id="resenas"><div class="wrap"><h2 class="rv">Lo que dicen los artistas</h2><div class="res" id="res"></div></div></section>
+  <div class="ban"><h2 class="rv">Remate del Chef</h2><div class="rv"><p id="ban-t">Beats exclusivos a $15. Pagas 3 y te llevas 4.</p><a class="btn" href="remate.html">Ver la pizarra</a></div></div>
+  <section class="centro" id="faq"><div class="wrap"><h2 class="rv">Preguntas frecuentes</h2><div class="faq rv" id="preg"></div></div></section>
+</main>
+<main id="un-beat" hidden></main>
+<footer class="pie">
+  <img src="img/logo.png" alt="HEY BLESS!">
+  <nav id="redes" aria-label="Redes"></nav>
+  <small>© <span id="anio"></span> HEY BLESS!</small>
 </footer>
-
-<div class="player" id="player">
-  <div class="in">
-    <button class="play" id="p-play" aria-label="Reproducir / pausar"></button>
-    <div class="cover" id="p-cover"></div>
-    <div style="min-width:0"><div class="t" id="p-title"></div><div class="wave" id="p-wave" style="margin-top:6px;height:22px"></div></div>
-    <div class="time" id="p-time">0:00</div>
-    <button class="btn sm" id="p-buy">Comprar</button>
-  </div>
-</div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Comprar"><div class="frame sheet" id="sheet" tabindex="-1"></div></div>
-<div class="toast" id="toast"></div>
+<div class="rep" id="rep"><button class="play" id="rep-play" aria-label="Reproducir"><svg class="pl" viewBox="0 0 22 24" aria-hidden="true"><path d="M4 0l18 12L4 24z"/></svg><svg class="pa" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1h6v22H2zM14 1h6v22h-6z"/></svg></button><div class="tx"><div class="ln"><b id="rep-n"></b><span id="rep-m"></span></div><input class="barra" id="rep-b" type="range" min="0" max="1000" value="0" aria-label="Avanzar"></div><button class="btn rojo" id="rep-pide">Pedir</button></div>
+<div class="velo" id="velo"><div id="hoja" role="dialog" aria-modal="true" aria-label="Tu pedido" tabindex="-1"></div></div>
 <audio id="audio" preload="none"></audio>
-
-<script src="anim.js?v=2"></script>
 <script src="config.js?v=4"></script>
-<script src="app.js?v=8"></script>
+<script src="tienda.js?v=2"></script>
 </body>
 </html>

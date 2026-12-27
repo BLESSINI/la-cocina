@@ -204,6 +204,40 @@ content:
             label: Detalle
             type: text
 
+      - name: descuento
+        label: Banner de descuento (50%)
+        type: object
+        fields:
+          - name: activo
+            label: Descuento activo
+            type: boolean
+            description: "Al prenderlo aparece el banner rojo y bajan solos los precios de todas las licencias. Si el 2x1 también está prendido, la Exclusiva sigue a su precio normal con 2x1."
+          - name: porcentaje
+            label: Porcentaje de descuento
+            type: number
+          - name: texto
+            label: Texto del banner (opcional)
+            type: string
+            description: "Ej. Solo hasta el domingo. Si lo dejas vacío dice: En todas las licencias de los beats."
+
+      - name: secciones
+        label: Secciones de la carta
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre de la sección
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción corta
+            type: string
+          - name: generos
+            label: Géneros que van aquí
+            type: string
+            list: true
+            description: "Escríbelos igual que en los beats. Un género que no esté en ninguna sección aparece en la última."
+
       - name: licencias
         label: Licencias y precios
         type: object
@@ -326,6 +360,9 @@ content:
           - name: texto
             label: Reseña
             type: text
+          - name: oculta
+            label: Ocultar (no se muestra en la página)
+            type: boolean
 
       - name: pasos
         label: Cómo comprar (pasos)
