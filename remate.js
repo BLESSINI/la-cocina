@@ -28,7 +28,8 @@ $("#yr").textContent = new Date().getFullYear();
 $("#menu").innerHTML = [["Catálogo de beats", "index.html#beats"], ["Licencias", "index.html#licencias"], ["Beats personalizados", "index.html#personalizados"],
   ["Mix &amp; Master", "index.html#mixmaster"], ["Drum Kits", "drumkits.html"], ["Remate", "remate.html"]]
   .map(([t, h]) => `<a href="${h}"${h === "remate.html" ? ' class="rem on"' : ""}>${t}</a>`).join("");
-if (WA) $("#wa").href = WA + "?text=" + encodeURIComponent("Hola HEY BLESS! Quiero comprar beats del Remate del Chef pagando en soles.");
+if (!WA) { $("#wa").href = "https://ig.me/m/" + C.ig; $("#wa").textContent = "Escríbeme por Instagram"; }
+else $("#wa").href = WA + "?text=" + encodeURIComponent("Hola HEY BLESS! Quiero comprar beats del Remate del Chef pagando en soles.");
 
 /* datos del remate (desde tu Drive, vía el programa de entregas) */
 let PRECIO = 15, BEATS = [], TOTAL = 0;

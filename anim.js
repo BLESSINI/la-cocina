@@ -65,7 +65,7 @@
   const REV = ".hero, section .title, section .orn, .frame, .board, .steps > *, .tc, footer .foot";
   const io = new IntersectionObserver(es => es.forEach(x => {
     if (x.isIntersecting) { x.target.classList.add("hb-in"); io.unobserve(x.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0 });
   const marcar = () => document.querySelectorAll(REV).forEach(el => {
     if (el.dataset.hbRev) return;
     el.dataset.hbRev = 1; el.classList.add("hb-rev");

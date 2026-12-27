@@ -15,11 +15,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Remate del Chef — HEY BLESS!">
 <meta property="og:description" content="Beats exclusivos a $15 cada uno · 3x4 · WAV sin tag.">
-<meta property="og:image" content="https://heybless.github.io/la-cocina/img/og.jpg">
-<meta property="og:url" content="https://heybless.github.io/la-cocina/remate.html">
+<meta property="og:image" content="https://blessini.github.io/la-cocina/img/og.jpg">
+<meta property="og:url" content="https://blessini.github.io/la-cocina/remate.html">
 <meta name="twitter:card" content="summary_large_image">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("hb-anim");setTimeout(function(){document.documentElement.classList.add("hb-ready")},1500)}</script>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <style>
 .board{--chalk:#e6e3d9;max-width:520px;margin:34px auto 0;background:#2e3631;border:10px solid #5a3e26;border-radius:4px;padding:30px 22px 26px;color:var(--chalk);text-align:center;font-family:"Josefin Sans",sans-serif;font-weight:300;text-shadow:0 0 1px rgba(230,227,217,.5);box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
 .board .cap{letter-spacing:.24em;text-transform:uppercase}
@@ -70,7 +70,25 @@
 .rp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#e6e3d9;cursor:pointer}
 .rp input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#e6e3d9;cursor:pointer}
 body{padding-bottom:110px}
-@media (max-width:520px){.rp .mt{display:none}</style>
+@media (max-width:520px){.rp .mt{display:none}}
+/* lectura y toque en celular */
+.muted{opacity:.85}
+.ri{padding:2px 0}
+.ri .nm{font-size:14px;letter-spacing:.1em}
+.ri .mt,.rp .mt,.rp .tm{font-size:12px;opacity:.8}
+.ri .pr{font-size:14px}
+.pb,.add{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+.pb svg{width:14px;height:14px}
+.cta{min-height:44px;border-radius:22px;padding:10px 22px;font-size:13px;letter-spacing:.16em}
+a.cta{display:inline-flex!important;align-items:center}
+.lnk{font-size:13px;opacity:.9;min-height:44px;padding:0 12px;margin-top:4px}
+.f{font-size:16px;padding:11px 2px}
+.f::placeholder{font-size:13px;letter-spacing:.06em;color:rgba(230,227,217,.75)}
+.err{font-size:14px}
+.tc summary{font-size:12px;padding:15px 0}
+.tc ol{font-size:13.5px}
+@media (max-width:520px){.board .cap{letter-spacing:.1em!important}.offer .cap{white-space:nowrap}.cta{letter-spacing:.08em;padding:10px 16px}.ri{gap:8px}.ri .nm{max-width:none;flex:0 1 auto;min-width:0;letter-spacing:.06em}.ri .dots{min-width:8px}}
+</style>
 </head>
 <body data-page="remate">
 
@@ -83,19 +101,19 @@ body{padding-bottom:110px}
   <nav class="menu" id="menu"></nav>
 
   <main class="board" id="board">
-    <div class="cap" style="font-size:10px;opacity:.7">Hoy en la cocina</div>
+    <div class="cap" style="font-size:12px;opacity:.8">Hoy en la cocina</div>
     <h1 class="sc" style="font-size:46px;line-height:1">Remate del Chef</h1>
     <div class="sep" style="margin:12px auto 14px">✦</div>
     <div class="offer">
-      <div><div class="cap" style="font-size:10px;opacity:.7">Cada beat</div><div class="big">$<span id="precio">15</span></div></div>
+      <div><div class="cap" style="font-size:12px;opacity:.8">Cada beat</div><div class="big">$<span id="precio">15</span></div></div>
       <div class="v"></div>
-      <div><div class="cap" style="font-size:10px;opacity:.7">Promo</div><div class="pm">3 x 4</div><div class="cap" style="font-size:9px;opacity:.75;margin-top:4px">Pagas 3 · llevas 4</div></div>
+      <div><div class="cap" style="font-size:12px;opacity:.8">Promo</div><div class="pm">3 x 4</div><div class="cap" style="font-size:12px;opacity:.8;margin-top:4px">Pagas 3 · llevas 4</div></div>
     </div>
-    <div class="cap" style="font-size:9px;opacity:.55;margin-top:12px">Licencia exclusiva · WAV sin tag</div>
+    <div class="cap" style="font-size:12px;opacity:.8;margin-top:12px">Licencia exclusiva · WAV sin tag</div>
     <div class="sep">✦</div>
 
     <div id="menu-sec">
-      <div class="cap" style="font-size:10px;opacity:.6;margin-bottom:6px">El menú · <span id="quedan">…</span></div>
+      <div class="cap" style="font-size:12px;opacity:.8;margin-bottom:6px">El menú · <span id="quedan">…</span></div>
       <div class="rl" id="rlist"><div class="ph">Escribiendo el menú en la pizarra…</div></div>
       <div class="sep">✦</div>
       <div id="cart">
@@ -103,23 +121,23 @@ body{padding-bottom:110px}
         <div id="free" class="muted" style="font-size:12px;min-height:17px;margin-top:4px"></div>
         <div class="cap" style="font-size:18px;font-weight:400;margin:6px 0 12px">Total <span id="tot">$0</span></div>
         <button class="cta" id="go">Pedir la cuenta</button>
-        <div class="err" id="err"></div>
+        <div class="err" id="err" role="alert"></div>
       </div>
     </div>
 
     <div id="pay" hidden>
       <div class="cap" style="font-size:12px">La cuenta</div>
       <div id="sum" class="muted" style="font-size:12px;line-height:1.7;margin:6px 0 12px"></div>
-      <input class="f" id="fn" placeholder="Tu nombre" autocomplete="name">
-      <input class="f" id="fa" placeholder="Nombre artístico (opcional)">
+      <input class="f" id="fn" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name">
+      <input class="f" id="fa" placeholder="Nombre artístico (opcional)" aria-label="Nombre artístico (opcional)">
       <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>No llenes este campo <input id="fweb" tabindex="-1" autocomplete="off"></label></div>
-      <input class="f" id="fe" type="email" placeholder="Tu correo (aquí llegan los WAV)" autocomplete="email">
-      <label style="display:block;font-size:11.5px;margin:14px 0"><input type="checkbox" id="fterm" style="vertical-align:-2px;margin-right:6px">Acepto los <a href="#terminos" id="vt">términos del remate</a></label>
+      <input class="f" id="fe" type="email" aria-label="Tu correo, aquí llegan los WAV" placeholder="Tu correo (aquí llegan los WAV)" autocomplete="email">
+      <label style="display:block;font-size:13px;padding:10px 0;margin:6px 0"><input type="checkbox" id="fterm" style="vertical-align:-2px;margin-right:6px">Acepto los <a href="#terminos" id="vt">términos del remate</a></label>
       <div class="muted" style="font-size:12px;margin-bottom:10px">Total con comisión de PayPal: <b style="font-weight:400" id="ptot"></b></div>
       <a class="cta" id="pp" href="#" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">1 · Pagar con PayPal</a><br>
       <button class="cta gh" id="sent" style="margin-top:10px">2 · Ya pagué, enviar pedido</button>
-      <div class="err" id="err2"></div>
-      <div class="muted" style="font-size:11px;margin-top:6px">Pon tu código <b style="font-weight:400" id="code"></b> en la nota del pago. ¿Pagas en soles? <a id="wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</div>
+      <div class="err" id="err2" role="alert"></div>
+      <div class="muted" style="font-size:12.5px;line-height:1.5;margin-top:6px">Pon tu código <b style="font-weight:400" id="code"></b> en la nota del pago. ¿Pagas en soles? <a id="wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</div>
       <button class="lnk" id="back">volver al menú</button>
     </div>
 
@@ -154,8 +172,8 @@ body{padding-bottom:110px}
 </div></div>
 
 <audio id="audio" preload="none"></audio>
-<script src="anim.js?v=1"></script>
+<script src="anim.js?v=2"></script>
 <script src="config.js?v=4"></script>
-<script src="remate.js?v=6"></script>
+<script src="remate.js?v=7"></script>
 </body>
 </html>

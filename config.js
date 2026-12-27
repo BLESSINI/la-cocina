@@ -2,7 +2,7 @@
    HEY BLESS! — CONFIGURACIÓN TÉCNICA (no hace falta tocarla)
    Todo lo demás (beats, kits, precios, licencias, promo, reseñas,
    trabajos, redes, preguntas) se edita en el panel:
-   https://app.pagescms.org  ->  HEYBLESS/la-cocina
+   https://app.pagescms.org  ->  BLESSINI/la-cocina
    ============================================================ */
 window.CONFIG_TECNICO = {
   // Programa de entregas (Google Apps Script)

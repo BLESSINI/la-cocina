@@ -69,7 +69,7 @@ const socials = () => `<a href="https://instagram.com/${esc(C.instagram)}" targe
   ${WA ? `<a href="${WA}" target="_blank" rel="noopener">${ICON.wa}${esc(waPretty())}</a>` : ""}
   <a href="${esc(C.spotify)}" target="_blank" rel="noopener">${ICON.sp}HEY BLESS!</a>
   <a href="${esc(C.youtube)}" target="_blank" rel="noopener">${ICON.yt}HEY BLESS!</a>`;
-const cover = (t, name) => t && t.portada ? `<div class="cover"><img src="${esc(t.portada)}" alt=""></div>` : `<div class="cover"><div class="gen">${esc(name || t.coverName || t.nombre)}</div></div>`;
+const cover = (t, name) => t && t.portada ? `<div class="cover"><img src="${esc(t.portada)}" alt="" loading="lazy" decoding="async"></div>` : `<div class="cover"><div class="gen">${esc(name || t.coverName || t.nombre)}</div></div>`;
 function seeded(str, n) {
   let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const out = []; for (let i = 0; i < n; i++) { h = Math.imul(h ^ (h >>> 15), 2246822507); h ^= h >>> 13; out.push(((h >>> 0) % 1000) / 1000); }
@@ -143,15 +143,19 @@ function renderFeatured() {
     <span class="from">desde <b>${usd(minPrice())}</b></span>
     <button class="share" data-copy="${esc(linkTo("beat-" + b.id))}" data-msg="Link del beat copiado" style="margin-left:auto">${ICON.link}Copiar link</button></div>`;
 }
-let filterGen = "Todos";
+let filterGen = "Todos", visibles = 20, masGeneros = false;
+const PAGINA = 20, CHIPS = 7;
+const plano = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");   // sin tildes ni mayúsculas
+const genKey = g => plano(g).replace(/[^a-z0-9]+/g, " ").replace(/ (19|20)\d\d$/, "").trim();   // "Rnb 2000" y "RnB" van juntos
 function renderList() {
-  const q = $("#q").value.trim().toLowerCase(), sort = $("#sort").value;
-  let list = BEATS.filter(b => (filterGen === "Todos" || b.genero === filterGen) &&
-    [b.nombre, b.genero, b.tono, ...(b.tags||[]), String(b.bpm)].join(" ").toLowerCase().includes(q));
+  const q = plano($("#q").value.trim()), sort = $("#sort").value;
+  let list = BEATS.filter(b => (filterGen === "Todos" || genKey(b.genero) === filterGen) &&
+    plano([b.nombre, b.genero, b.tono, ...(b.tags||[]), String(b.bpm)].join(" ")).includes(q));
   list.sort((a, b) => sort === "bpm-asc" ? a.bpm - b.bpm : sort === "bpm-desc" ? b.bpm - a.bpm :
     sort === "az" ? a.nombre.localeCompare(b.nombre) : String(b.fecha).localeCompare(String(a.fecha)));
   list.sort((a, b) => (a.vendido ? 1 : 0) - (b.vendido ? 1 : 0));
-  $("#list").innerHTML = list.length ? list.map(b => `
+  const faltan = list.length - visibles;
+  $("#list").innerHTML = list.length ? list.slice(0, visibles).map(b => `
     <div class="row${b.vendido ? " sold" : ""}">
       ${playBtn(b.key, true)}
       ${cover(b)}
@@ -161,12 +165,17 @@ function renderList() {
         <div class="meta">${metaB(b)} &nbsp;<span class="tags">${(b.tags||[]).map(t => `<span>#${esc(t)}</span>`).join(" ")}</span></div>
       </div>
       <div class="act">${b.vendido ? '<span class="stamp">Vendido</span>' : `<button class="btn ghost sm" data-buy="${b.key}">Comprar</button>`}</div>
-    </div>`).join("") : '<div class="empty">No hay beats con ese filtro.</div>';
+    </div>`).join("") + (faltan > 0 ? `<div class="mas"><button class="btn ghost" data-mas>Ver más beats (${faltan})</button></div>` : "")
+    : '<div class="empty"><p>No hay beats con ese filtro.</p><button class="btn ghost sm" data-limpiar style="margin-top:14px">Ver todos los beats</button></div>';
   sync();
 }
 function renderChips() {
-  const gens = ["Todos", ...new Set(BEATS.map(b => b.genero))];
-  $("#chips").innerHTML = gens.map(g => `<button class="chip${g === filterGen ? " on" : ""}" data-gen="${esc(g)}">${esc(g)}</button>`).join("");
+  const gens = new Map();
+  BEATS.forEach(b => { const k = genKey(b.genero); if (!k) return; const g = gens.get(k) || { k, n: 0, nombre: b.genero }; g.n++; if (b.genero.length < g.nombre.length) g.nombre = b.genero; gens.set(k, g); });
+  const orden = [...gens.values()].sort((a, b) => b.n - a.n), resto = orden.length - CHIPS;
+  const ver = orden.filter((g, i) => masGeneros || i < CHIPS || g.k === filterGen);
+  $("#chips").innerHTML = [{ k: "Todos", nombre: "Todos" }, ...ver].map(g => `<button class="chip${g.k === filterGen ? " on" : ""}" data-gen="${esc(g.k)}" aria-pressed="${g.k === filterGen}">${esc(g.nombre)}</button>`).join("")
+    + (resto > 0 ? `<button class="chip mas-gen" data-masgen aria-expanded="${masGeneros}">${masGeneros ? "Menos géneros" : "Más géneros"}</button>` : "");
 }
 const licCard = l => `<div class="lic"><div class="name">${esc(l.nombre)}</div>
   <ul>${l.incluye.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
@@ -241,7 +250,7 @@ function renderReviews() {
 /* ---------- KITS PAGE ---------- */
 const kitCount = k => (k.contenido || []).reduce((s, c) => s + (+c.cantidad || 0), 0);
 function renderKits() {
-  $("#kits").innerHTML = KITS.map(k => `<div class="frame kit-card peek" data-kit="${esc(k.id)}">
+  $("#kits").innerHTML = KITS.map(k => `<div class="frame kit-card peek" role="button" tabindex="0" data-kit="${esc(k.id)}">
     ${cover(k)}<h3>${esc(k.nombre)}</h3><div class="meta">${kitCount(k)} sonidos · WAV</div><div class="amt">${usd(k.precio)}</div></div>`).join("")
     || '<div class="empty">Pronto nuevos drum kits.</div>';
 }
@@ -262,7 +271,7 @@ function showKit(id, scroll) {
         <p>${esc(k.descripcion)}</p>
         <div class="kit-actions"><button class="btn" data-buykit="${esc(k.id)}">Comprar kit</button>
           <button class="share" data-copy="${esc(linkTo("kit-" + k.id))}" data-msg="Link del kit copiado">${ICON.link}Copiar link</button></div>
-        <div class="badges2"><span>${kitCount(k)} sonidos</span><span>Descarga inmediata</span><span>Libre de regalías</span></div>
+        <div class="badges2"><span>${kitCount(k)} sonidos</span><span>${AUTO ? "Descarga inmediata" : "Entrega por correo"}</span><span>Libre de regalías</span></div>
       </div>
     </div>
     <div class="kit-cols">
@@ -293,10 +302,27 @@ function showKit(id, scroll) {
 /* ---------- PURCHASE ---------- */
 let M = { beat: null, lic: null, item: null, nombre: "", artista: "", correo: "", code: "", regalo: "" };
 const X = '<button class="x" data-close aria-label="Cerrar">×</button>';
-function openModal() { $("#modal").classList.add("open"); document.body.style.overflow = "hidden"; }
+let volver = null;
+const foco = s => { const el = $(s); if (el) el.focus({ preventScroll: true }); };
+function openModal() {
+  if (!$("#modal").classList.contains("open")) { const a = document.activeElement; volver = a && a !== document.body ? a : null; }
+  $("#modal").classList.add("open"); document.body.style.overflow = "hidden"; foco("#sheet");
+}
+// con la ventana abierta, Tab se queda dentro
+function atrapar(e) {
+  if (e.key !== "Tab" || !$("#modal").classList.contains("open")) return;
+  const f = $$("#sheet button, #sheet a[href], #sheet input, #sheet select").filter(x => !x.disabled && x.tabIndex >= 0 && x.offsetParent);
+  if (!f.length) { e.preventDefault(); return; }
+  const a = document.activeElement, i = f.indexOf(a);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && (i === f.length - 1 || !$("#sheet").contains(a))) { e.preventDefault(); f[0].focus(); }
+}
 function closeBuy() {
+  if (!$("#modal").classList.contains("open")) return;
   $("#modal").classList.remove("open"); document.body.style.overflow = "";
   if (/^#beat-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  if (volver && volver.isConnected) volver.focus({ preventScroll: true });
+  volver = null;
 }
 function openBeat(key) {
   const b = TRACKS[key]; if (!b || key[0] !== "b") return;
@@ -317,13 +343,13 @@ function stepPick() {
       <button class="share" style="margin-top:8px" data-copy="${esc(linkTo("beat-" + b.id))}" data-msg="Link del beat copiado">${ICON.link}Copiar link de este beat</button></div></div>
     <div style="display:flex;gap:14px;align-items:center;margin-top:18px">${playBtn(b.key, true)}<div class="wave" data-wave="${b.key}" style="flex:1">${waveHTML(b, 80)}</div></div>
     ${b.vendido ? `<p style="margin:22px 0;font-size:15px"><span class="stamp">Vendido</span> &nbsp;Este beat ya se vendió en exclusiva.</p>` : `
-    <div class="pick">${C.licencias.map(x => `<button class="opt${x.id === l.id ? " sel" : ""}" data-lic="${x.id}"><span class="led"></span>
+    <div class="pick">${C.licencias.map(x => `<button class="opt${x.id === l.id ? " sel" : ""}" data-lic="${x.id}" aria-pressed="${x.id === l.id}"><span class="led"></span>
       <div class="o-n">${esc(x.nombre.replace("Licencia ", ""))}</div><b>${usd(x.precio)}</b><small>${esc(x.ideal)}</small></button>`).join("")}</div>
     <div class="detail">
       <div><div class="caps blk" style="margin-bottom:8px">Incluye</div><ul>${l.incluye.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
       <div class="sum">
         <div class="ln"><span>${esc(l.nombre)}</span><b>${usd(l.precio)}</b></div>
-        <div class="ln sub"><span>Entrega</span><span>${l.archivos.map(a => a.toUpperCase()).join(" + ")} al instante${l.stems ? " · stems por IG" : ""}</span></div>
+        <div class="ln sub"><span>Entrega</span><span>${l.archivos.map(a => a.toUpperCase()).join(" + ")} ${AUTO ? "al instante" : "a tu correo al confirmar tu pago"}${l.stems ? " · stems por IG" : ""}</span></div>
         <div class="ln sub"><span>Licencia</span><span>PDF a tu nombre</span></div>
         ${PROMO && l.exclusiva && REMATE.length ? `<div class="gift"><div class="caps blk">🎁 ${esc(PROMO.titulo)}</div>
           <p>${esc(PROMO.lema)} Elige tu beat de regalo del <a href="remate.html" target="_blank" rel="noopener">Remate del Chef</a> (WAV sin tag, venta como productor fantasma):</p>
@@ -348,10 +374,10 @@ function stepPay() {
     <h2 style="font-weight:900;font-size:22px;text-transform:uppercase;margin:6px 0 18px">${esc(it.titulo)}</h2>
     <div class="detail">
       <div>
-        <label class="field"><span>Tu nombre completo</span><input id="f-nombre" autocomplete="name" value="${esc(M.nombre)}" placeholder="Ej. Juan Pérez"></label>
+        <label class="field"><span>Tu nombre completo</span><input id="f-nombre" autocomplete="name" value="${esc(M.nombre)}" placeholder="Ej. Juan Pérez" aria-describedby="e-nombre"><em class="ferr" id="e-nombre" role="alert"></em></label>
         <label class="field"><span>Nombre artístico (opcional)</span><input id="f-artista" value="${esc(M.artista)}" placeholder="Ej. J. Flow"></label>
         <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>No llenes este campo <input id="f-web" tabindex="-1" autocomplete="off"></label></div>
-        <label class="field"><span>Correo para recibir tus archivos</span><input id="f-correo" type="email" autocomplete="email" value="${esc(M.correo)}" placeholder="tucorreo@gmail.com"></label>
+        <label class="field"><span>Correo para recibir tus archivos</span><input id="f-correo" type="email" autocomplete="email" value="${esc(M.correo)}" placeholder="tucorreo@gmail.com" aria-describedby="e-correo"><em class="ferr" id="e-correo" role="alert"></em></label>
         <p class="note">${it.tipo === "beat" ? "Tu licencia en PDF sale con este nombre. " : ""}A este correo te llegan tus archivos. Revisa también la carpeta de spam.</p>
       </div>
       <div>
@@ -373,16 +399,24 @@ function stepPay() {
       </div>
     </div>
     ${it.tipo === "beat" ? '<button class="btn ghost sm" data-go="pick" style="margin-top:22px">← Cambiar licencia</button>' : ""}`;
-  [["f-nombre","nombre"],["f-artista","artista"],["f-correo","correo"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { M[k] = e.target.value.trim(); e.target.classList.remove("bad"); }));
+  [["f-nombre","nombre"],["f-artista","artista"],["f-correo","correo"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { M[k] = e.target.value.trim(); marcar(id, ""); }));
+  $("#f-nombre").addEventListener("blur", e => { if (e.target.value.trim()) marcar("f-nombre", errNombre()); });
+  $("#f-correo").addEventListener("blur", e => { if (e.target.value.trim()) marcar("f-correo", errCorreo()); });
   if (AUTO) mountPayPal();
+}
+const errNombre = () => $("#f-nombre").value.trim().length < 2 ? "Escribe tu nombre completo." : "";
+const errCorreo = () => { const v = $("#f-correo").value.trim(); return !v ? "Escribe el correo donde recibirás tus archivos." : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Revisa el correo: debe ser como nombre@gmail.com."; };
+function marcar(id, msg) {
+  const el = $("#" + id), er = $("#e-" + id.slice(2)); if (!el) return;
+  el.classList.toggle("bad", !!msg); msg ? el.setAttribute("aria-invalid", "true") : el.removeAttribute("aria-invalid");
+  if (er) er.textContent = msg;
 }
 function validBuyer() {
   M.nombre = $("#f-nombre").value.trim(); M.artista = $("#f-artista").value.trim(); M.correo = $("#f-correo").value.trim();
-  let ok = true;
-  if (M.nombre.length < 2) { $("#f-nombre").classList.add("bad"); ok = false; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(M.correo)) { $("#f-correo").classList.add("bad"); ok = false; }
-  if (!ok) toast("Completa tu nombre y correo");
-  return ok;
+  const eN = errNombre(), eC = errCorreo();
+  marcar("f-nombre", eN); marcar("f-correo", eC);
+  if (eN || eC) { const el = $(eN ? "#f-nombre" : "#f-correo"); el.focus({ preventScroll: true }); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  return !eN && !eC;
 }
 const newCode = () => "HB-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 // anti-bots: campo trampa (hp) y tiempo en el formulario (ms); el servidor debe rechazar si hp viene lleno o ms < 3000
@@ -426,6 +460,7 @@ async function mountPayPal() {
     onError: () => stepError("PayPal no pudo procesar el pago. No se hizo ningún cobro.")
   }).render(box);
 }
+const alInicio = () => { $("#modal").scrollTop = 0; foco("#sheet"); };
 function stepWait(msg) { $("#sheet").innerHTML = `<div class="done"><div class="title">Un momento</div><div class="spin"></div><p>${esc(msg)}</p></div>`; }
 function stemsBlock(code) {
   if (!M.item.stems) return "";
@@ -471,7 +506,7 @@ function stepManual() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-play],[data-buy],[data-buykit],[data-kit],[data-art],[data-gen],[data-lic],[data-go],[data-close],[data-copy],[data-wave],[data-manual],[data-confirm],[data-paid-open]");
+  const t = e.target.closest("[data-play],[data-buy],[data-buykit],[data-kit],[data-art],[data-gen],[data-masgen],[data-mas],[data-limpiar],[data-lic],[data-go],[data-close],[data-copy],[data-wave],[data-manual],[data-confirm],[data-paid-open]");
   if (!t) { if (e.target === $("#modal")) closeBuy(); return; }
   const d = t.dataset;
   if (d.play !== undefined) play(d.play);
@@ -479,14 +514,17 @@ document.addEventListener("click", e => {
   else if (d.buykit !== undefined) openKit(d.buykit);
   else if (d.kit !== undefined) { kitArt = 0; history.replaceState(null, "", "#kit-" + d.kit); showKit(d.kit, true); }
   else if (d.art !== undefined) { kitArt = +d.art; showKit(d.kitid); }
-  else if (d.gen !== undefined) { filterGen = d.gen; renderChips(); renderList(); }
-  else if (d.lic !== undefined) { M.lic = C.licencias.find(l => l.id === d.lic); stepPick(); }
+  else if (d.gen !== undefined) { filterGen = d.gen; visibles = PAGINA; renderChips(); renderList(); foco(`[data-gen="${d.gen}"]`); }
+  else if (d.masgen !== undefined) { masGeneros = !masGeneros; renderChips(); foco("[data-masgen]"); }
+  else if (d.limpiar !== undefined) { filterGen = "Todos"; $("#q").value = ""; visibles = PAGINA; renderChips(); renderList(); foco("#q"); }
+  else if (d.mas !== undefined) { const n = visibles; visibles += PAGINA; renderList(); const r = $$("#list .row")[n]; if (r) r.querySelector("button").focus({ preventScroll: true }); }
+  else if (d.lic !== undefined) { M.lic = C.licencias.find(l => l.id === d.lic); stepPick(); foco(`[data-lic="${d.lic}"]`); }
   else if (d.go === "pay") {
     const g = $("#f-regalo");
     if (g) { M.regalo = g.value; if (!M.regalo) { g.classList.add("bad"); toast("Elige tu beat de regalo"); return; } }
-    M.item = null; stepPay();
+    M.item = null; stepPay(); alInicio();
   }
-  else if (d.go === "pick") stepPick();
+  else if (d.go === "pick") { stepPick(); alInicio(); }
   else if (d.manual !== undefined) { if (validBuyer()) stepManual(); }
   else if (d.paidOpen !== undefined) { if (!validBuyer()) e.preventDefault(); }
   else if (d.confirm !== undefined) {
@@ -497,7 +535,7 @@ document.addEventListener("click", e => {
     ultimoPedido = Date.now();
     stepWait("Enviando tu pedido…");
     api({ action: "pedido", tipo: M.item.tipo, id: M.item.id, licId: M.item.licId || "", regaloId: M.item.regaloId || "", nombre: M.nombre, artista: M.artista, correo: M.correo, code: M.code, ...ab })
-      .then(r => r.ok ? stepSent() : stepError(r.error)).catch(() => stepError());
+      .then(r => r.ok ? stepSent() : stepError(r.error)).catch(() => stepError()).finally(alInicio);
   }
   else if (d.close !== undefined) closeBuy();
   else if (d.copy !== undefined) copy(d.copy, d.msg);
@@ -507,7 +545,8 @@ $("#p-buy").addEventListener("click", () => {
   const t = TRACKS[current]; if (!t) return;
   if (t.kit) openKit(t.kit.id); else openBeat(current);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeBuy(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeBuy(); atrapar(e);
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-kit]")) { e.preventDefault(); e.target.click(); } });
 function copy(text, msg) {
   try { navigator.clipboard.writeText(text).then(() => toast(msg || "¡Copiado!"), () => toast("No se pudo copiar")); }
   catch { toast("No se pudo copiar"); }
@@ -553,7 +592,8 @@ $("#yr").textContent = new Date().getFullYear();
 $("#p-play").innerHTML = ring() + ICON.play; $("#p-play").dataset.play = ""; $("#p-wave").dataset.wave = "";
 if (PAGE === "beats") {
   renderChips(); renderFeatured(); renderList(); renderPromo(); renderLicenses(); renderCustom(); renderMix(); renderReviews(); renderPasos(); renderFaq(C.faq);
-  $("#q").addEventListener("input", renderList); $("#sort").addEventListener("change", renderList);
+  const reset = () => { visibles = PAGINA; renderList(); };
+  $("#q").addEventListener("input", reset); $("#sort").addEventListener("change", reset);
 } else if (PAGE === "kits") {
   renderKits(); renderFaq(C.faqKits);
   if (KITS.length === 1) { $("#kits").style.display = "none"; if (!location.hash) showKit(KITS[0].id); }
