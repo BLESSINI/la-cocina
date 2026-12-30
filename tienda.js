@@ -219,7 +219,7 @@ function abrir() {
 }
 function cerrar() {
   if (!abierta() || enviando) return;
-  $("#velo").classList.remove("ver"); document.body.style.overflow = "";
+  $("#velo").classList.remove("ver"); document.body.style.overflow = ""; quitarLink();
   if (regreso && regreso.isConnected) regreso.focus({ preventScroll: true }); regreso = null;
 }
 function atrapar(e) {
@@ -234,10 +234,15 @@ function pasoLicencia() {
   $("#hoja").innerHTML = `${cab(b.nombre, meta(b, true))}<div class="ops">${LIC.map(x => op(x, x === l)).join("")}</div>
     ${PROMO && l.exclusiva && REMATE.length ? `<div class="regalo"><b>${esc(PROMO.titulo)}</b><p>Elige tu beat de regalo del <a href="remate.html" target="_blank" rel="noopener">Remate del Chef</a>. Llega en WAV sin tag, como productor fantasma.</p>
       <label class="campo"><select id="f-regalo" aria-label="Beat de regalo" aria-describedby="e-regalo"><option value="">Elige un beat</option>${REMATE.map(x => `<option value="${esc(x.id)}"${x.id === M.regalo ? " selected" : ""}>${esc(x.nombre)}${x.bpm ? " · " + esc(x.bpm) + " BPM" : ""}</option>`).join("")}</select><em id="e-regalo" role="alert"></em></label></div>` : ""}
-    <div class="tot"><span>Total, con ${usd2(t - l.precio)} de comisión PayPal</span><b>${usd2(t)}</b></div><button class="btn" data-pagar>Continuar al pago</button>`;
+    <div class="tot"><span>Total, con ${usd2(t - l.precio)} de comisión PayPal</span><b>${usd2(t)}</b></div><button class="btn" data-pagar>Continuar al pago</button>
+    <button class="btn claro" data-copia="${esc(linkDe(b.id))}">Copiar link de este beat</button>`;
   const g = $("#f-regalo"); if (g) g.onchange = () => { M.regalo = g.value; marcar("f-regalo", ""); };
 }
-function pedir(key) { const b = PISTAS[key]; if (!b || key[0] !== "b" || b.vendido) return; M.beat = b; M.item = null; if (!M.lic) M.lic = LIC[1] || LIC[0]; pasoLicencia(); abrir(); }
+function pedir(key) { const b = PISTAS[key]; if (!b || key[0] !== "b" || b.vendido) return; M.beat = b; M.item = null; if (!M.lic) M.lic = LIC[1] || LIC[0]; pasoLicencia(); abrir(); ponerLink(b); }
+// con la ventana de un beat abierta, la dirección del navegador es la de ese beat; al cerrar vuelve la anterior
+let urlAntes = "";
+function ponerLink(b) { if (vista === b) return; try { if (!urlAntes) urlAntes = location.href; history.replaceState(history.state, "", linkDe(b.id)); } catch {} }
+function quitarLink() { if (!urlAntes) return; const u = urlAntes; urlAntes = ""; try { if (M.beat && location.href === linkDe(M.beat.id)) history.replaceState(history.state, "", u); } catch {} }
 function pedirKit(id) { const k = KITS.find(x => x.id === id); if (!k) return; M.beat = null; M.item = { tipo: "kit", id: k.id, nombre: k.nombre, titulo: k.nombre, precio: k.precio, soles: k.precioSoles, licId: "" }; pasoPago(); abrir(); }
 function armarBeat() {
   const b = M.beat, l = M.lic, g = PROMO && l.exclusiva ? REMATE.find(x => x.id === M.regalo) : null;
@@ -313,6 +318,11 @@ function elegirLic(id) {
   if (abierta()) { pasoLicencia(); foco(`#hoja [data-lic="${id}"]`); }
   if (vista) { $$("#un-beat .op").forEach(o => o.setAttribute("aria-pressed", o.dataset.lic === M.lic.id)); if ($("#b-p")) { $("#b-p").innerHTML = pagoTxt(M.lic); $("#b-f").innerHTML = `<b>${usd2(total(M.lic.precio))}</b><small>${esc(corto(M.lic))}, con comisión</small>`; } }
 }
+// copia el texto; si el navegador no deja (pasa dentro de Instagram), usa el método antiguo y, si tampoco, lo muestra para copiarlo a mano
+function copiar(x, b) {
+  const viejo = () => { let ok = false; const a = document.createElement("textarea"); a.value = x; a.readOnly = true; a.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; b.after(a); a.select(); a.setSelectionRange(0, x.length); try { ok = document.execCommand("copy"); } catch {} a.remove(); b.focus({ preventScroll: true }); ok ? aviso("Copiado") : prompt("Copia este texto:", x); };
+  try { navigator.clipboard.writeText(x).then(() => aviso("Copiado"), viejo); } catch { viejo(); }
+}
 document.addEventListener("click", e => {
   if (e.target === $("#velo")) return cerrar();
   const t = e.target.closest("[data-play],[data-pedir],[data-kit],[data-curso],[data-abre],[data-gen],[data-limpiar],[data-lic],[data-sigue],[data-pagar],[data-licencias],[data-paypal],[data-enviar],[data-reintentar],[data-cerrar],[data-copia],[data-arte],.onda"); if (!t) return;
@@ -332,7 +342,7 @@ document.addEventListener("click", e => {
   else if (d.enviar !== undefined) enviar();
   else if (d.reintentar !== undefined) { const c = M.code; pasoPago(); M.code = c; $(".codigo").textContent = c; abrir(); }
   else if (d.cerrar !== undefined) cerrar();
-  else if (d.copia !== undefined) { try { navigator.clipboard.writeText(d.copia).then(() => aviso("Copiado"), () => aviso("No se pudo copiar")); } catch { aviso("No se pudo copiar"); } }
+  else if (d.copia !== undefined) copiar(d.copia, t);
   else if (d.arte !== undefined) { const k = t.closest(".kit"); k.querySelector(".arte").src = d.arte; k.querySelectorAll("[data-arte]").forEach(b => b.setAttribute("aria-pressed", b === t)); }
   else if (t.matches(".onda")) { const r = t.getBoundingClientRect(); e.clientX ? tocar(d.k, Math.min(.999, Math.max(0, (e.clientX - r.left) / r.width))) : tocar(d.k); }
 });
