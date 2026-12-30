@@ -22,7 +22,9 @@ const mitad = n => DESC ? Math.round(n * (100 - DESC.pct)) / 100 : n;
 const rebaja = l => l.exclusiva ? mitad(+l.precio) : +l.precio;
 const LIC = (T.licencias || []).map(l => ({ ...l, precio: rebaja(l), antes: rebaja(l) < +l.precio ? +l.precio : 0, archivos: [].concat(l.archivos || ["mp3"]).map(a => String(a).toUpperCase()), incluye: l.incluye || [] }));
 const PROMO = T.promo && T.promo.activa && !DESC ? T.promo : null;
-const BEATS = (BEATS_JSON || []).filter(b => b && b.nombre).map((b, i) => ({ ...b, key: "b" + i, id: b.id || slug(b.nombre), nombre: bonito(b.nombre), bpm: b.bpm ? +b.bpm : "", tags: (b.tags || []).filter(Boolean), onda: ONDAS[b.audio], audio: asset(b.audio) }));
+// segundo en que empieza a sonar cada beat: el que escribas en Pages CMS ("Empieza en", ej. 0:45) o, si está vacío, el que se midió (data/ondas.json)
+const inicio = (x, m) => { const p = String(x ?? "").trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/); return p ? (+p[1] || 0) * 60 + +p[2] : +m || 0; };
+const BEATS = (BEATS_JSON || []).filter(b => b && b.nombre).map((b, i) => ({ ...b, key: "b" + i, id: b.id || slug(b.nombre), nombre: bonito(b.nombre), bpm: b.bpm ? +b.bpm : "", tags: (b.tags || []).filter(Boolean), onda: ONDAS[b.audio], ini: inicio(b.inicio, (ONDAS[b.audio] || [])[2]), audio: asset(b.audio) }));
 const VENTA = BEATS.filter(b => !b.vendido).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 const KITS = (KITS_JSON || []).filter(k => k && k.nombre).map((k, i) => ({ ...k, id: k.id || slug(k.nombre), precio: +k.precio, portada: asset(k.portada), artes: (k.artes || []).map(asset).filter(Boolean),
   demos: (k.demos || []).map((d, j) => ({ ...d, key: `k${i}-${j}`, nombre: d.titulo, sub: d.detalle || d.grupo || "", audio: asset(d.audio) })), specs: (k.specs || []).map(x => Array.isArray(x) ? x : [x.etiqueta, x.valor]) }));
@@ -153,12 +155,20 @@ const audio = $("#audio"); let suena = null;
 function tocar(key, desde) {
   const t = PISTAS[key]; if (!t) return;
   if (suena === key && desde === undefined) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
-  if (suena !== key) { suena = key; audio.src = t.audio; }
+  if (suena !== key) { suena = key; const i = desde === undefined ? t.ini || 0 : 0; audio.src = t.audio + (i ? "#t=" + i : ""); if (i) entrar(key, i); else subir(0); }
   if (desde !== undefined) { const ir = () => { if (audio.duration) audio.currentTime = desde * audio.duration; }; audio.duration ? ir() : audio.addEventListener("loadedmetadata", ir, { once: true }); }
   audio.play().catch(e => { if (e.name !== "AbortError") aviso("No se pudo reproducir"); });
   $("#rep-n").textContent = t.nombre; $("#rep-m").textContent = key[0] === "b" ? [t.bpm && t.bpm + " BPM", t.tono].filter(Boolean).join(" · ") : t.sub;
   const v = key[0] === "b" ? !t.vendido : !!t.kit; $("#rep-pide").hidden = !v; $("#rep-pide").textContent = t.kit ? "Comprar" : "Pedir";
   verRep(); sync();
+}
+// arranca unos segundos antes de la mejor parte y sube el volumen de a poco para que no entre de golpe (el iPhone no deja mover el volumen: ahí solo arranca en ese punto)
+let sube = 0;
+function subir(ms) { clearInterval(sube); if (!ms) { audio.volume = 1; return; } const t0 = performance.now(); audio.volume = 0; sube = setInterval(() => { const v = Math.min(1, (performance.now() - t0) / ms); audio.volume = v * v; if (v >= 1) clearInterval(sube); }, 40); }
+function entrar(key, i) {
+  audio.volume = 0;
+  audio.addEventListener("loadedmetadata", () => { if (suena === key && i < audio.duration && Math.abs(audio.currentTime - i) > 1) audio.currentTime = i; }, { once: true });
+  audio.addEventListener("playing", () => subir(suena === key ? 1400 : 0), { once: true });
 }
 function verRep() { $("#rep").classList.toggle("ver", !!suena && !(vista && movil.matches)); }
 let arrastra = false;

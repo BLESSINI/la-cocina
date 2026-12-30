@@ -72,6 +72,10 @@ content:
         required: true
         options:
           media: previews
+      - name: inicio
+        label: Empieza en (opcional)
+        type: string
+        description: "Minuto en que arranca al darle play, ej. 0:45. Vacío usa el punto medido automáticamente. Escribe 0:00 para que suene desde el comienzo."
       - name: portada
         label: Portada (cuadrada, opcional)
         type: image
