@@ -47,7 +47,7 @@
     "portada": "img/beats/PORTADA-4.png",
     "fecha": "2026-11-08",
     "destacado": false,
-    "vendido": false
+    "vendido": true
   },
   {
     "nombre": "Romantikstyle",
