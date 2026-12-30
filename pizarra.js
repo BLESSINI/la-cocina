@@ -46,8 +46,7 @@ function bandeja() {
 function pon(id) { const i = sel.indexOf(id); i < 0 ? sel.push(id) : sel.splice(i, 1); bandeja(); if (i < 0 && sel.length % 4 === 0) aviso(de(id).nombre + " va gratis"); }
 
 /* audio */
-const audio = $("#audio"), blobs = {}; let suena = null, media = false;
-const INI = {}; fetch("data/ondas.json?v=" + Date.now()).then(r => r.json()).then(o => { for (const k in o) if (o[k][2]) INI[k] = o[k][2]; }).catch(() => {});   // segundo en que empieza cada beat
+const audio = $("#audio"), blobs = {}; let suena = null;
 async function respaldo(b) {   // si el archivo no suena, se pide al programa de entregas
   if (!b.pid) return aviso("No se pudo reproducir");
   try { if (!blobs[b.id]) { const j = await fetch(C.backend + "?audio=" + encodeURIComponent(b.pid)).then(r => r.json()); if (!j.ok) throw 0; blobs[b.id] = URL.createObjectURL(new Blob([Uint8Array.from(atob(j.b64), c => c.charCodeAt(0))], { type: j.mime || "audio/mpeg" })); }
@@ -57,13 +56,10 @@ function tocar(id) {
   const b = de(id); if (!b) return;
   if (suena === id) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
   suena = id; audio.onerror = () => { audio.onerror = null; if (suena === id) respaldo(b); };
-  const i = INI[b.audio] || 0; media = !!i; audio.src = (blobs[id] || b.audio) + (i ? "#t=" + i : "");
-  if (i) audio.addEventListener("loadedmetadata", () => { if (suena === id && i < audio.duration && Math.abs(audio.currentTime - i) > 1) audio.currentTime = i; }, { once: true });
-  audio.play().catch(() => {}); sync();
+  audio.src = blobs[id] || b.audio; audio.play().catch(() => {}); sync();
 }
 function sync() { $$("[data-play]").forEach(b => { const on = b.dataset.play === suena && !audio.paused; b.classList.toggle("on", on); b.setAttribute("aria-label", (on ? "Pausar " : "Reproducir ") + (de(b.dataset.play) || {}).nombre); }); }
 ["play", "pause", "ended"].forEach(e => audio.addEventListener(e, sync));
-audio.addEventListener("ended", () => { if (media) { media = false; audio.currentTime = 0; audio.play().catch(() => {}); } });   // empezó en la mejor parte: al terminar suena completo desde el inicio
 
 /* la cuenta */
 let M = { nombre: "", artista: "", correo: "", ok: false }, code = "", t0 = 0, ultimo = 0, enviando = false, regreso = null;

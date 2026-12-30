@@ -349,3 +349,11 @@ h2,.h2,.svc h2,.gen h2,.masb h2{font-size:54px}
 .legal{max-width:760px;padding-bottom:40px}.legal section{padding:26px 0;border-top:1px solid var(--linea)}.legal h2{font-family:inherit;font-size:24px;font-weight:900;line-height:1.2;margin-bottom:12px}.legal p{font-size:17px;line-height:1.6;margin-top:10px}.legal .nota{padding-top:22px;border-top:1px solid var(--linea)}
 @media (max-width:430px){.nav{font-size:13px}}
 @media (max-width:345px){.nav{font-size:12px;margin:0 -8px;width:calc(100% + 16px)}}
+/* reproductor: escuchar completo y barra más fácil de mover */
+#rep-todo{display:none;flex:none;margin:-6px 0 -6px auto;padding:6px 0 6px 8px;font-size:14px;color:var(--rojo);text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.rep.previa #rep-todo{display:block}
+.barra{height:30px;margin:-7px 0 -13px;touch-action:none}
+.barra::-webkit-slider-thumb{width:15px;height:15px;margin-top:-6px}
+.barra::-moz-range-thumb{width:15px;height:15px}
+#rep-todo span{white-space:pre}
+@media (max-width:520px){.rep.previa #rep-m,#rep-todo span{display:none}#rep-todo::first-letter{text-transform:uppercase}}

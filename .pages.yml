@@ -75,7 +75,7 @@ content:
       - name: inicio
         label: Empieza en (opcional)
         type: string
-        description: "Minuto en que arranca al darle play, ej. 0:45. Vacío usa el punto medido automáticamente. Escribe 0:00 para que suene desde el comienzo."
+        description: "Minuto en que arranca al tocarlo en la carta de arriba (De la casa, Platos fuertes...), ej. 0:45. Vacío usa el punto medido automáticamente. En Todos los beats siempre suena completo."
       - name: portada
         label: Portada (cuadrada, opcional)
         type: image

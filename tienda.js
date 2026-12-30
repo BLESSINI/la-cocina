@@ -152,16 +152,21 @@ function pintarKits() {
 
 /* ---------- audio ---------- */
 const audio = $("#audio"); let suena = null;
-function tocar(key, desde) {
+// previa: tocado desde la carta de arriba, arranca unos segundos antes de su mejor parte; en "Todos los beats" y en la página del beat suena completo desde el inicio
+let previa = false;
+function tocar(key, desde, pre) {
   const t = PISTAS[key]; if (!t) return;
-  if (suena === key && desde === undefined) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
-  if (suena !== key) { suena = key; const i = desde === undefined ? t.ini || 0 : 0; audio.src = t.audio + (i ? "#t=" + i : ""); if (i) entrar(key, i); else subir(0); }
+  if (suena === key && desde === undefined && (pre === undefined || pre === previa || !audio.paused)) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+  if (suena === key && desde !== undefined) { previa = false; subir(0); }
+  else { suena = key; previa = !!pre && desde === undefined && t.ini > 0; const i = previa ? t.ini : 0; audio.src = t.audio + (i ? "#t=" + i : ""); if (i) entrar(key, i); else subir(0); }
   if (desde !== undefined) { const ir = () => { if (audio.duration) audio.currentTime = desde * audio.duration; }; audio.duration ? ir() : audio.addEventListener("loadedmetadata", ir, { once: true }); }
   audio.play().catch(e => { if (e.name !== "AbortError") aviso("No se pudo reproducir"); });
   $("#rep-n").textContent = t.nombre; $("#rep-m").textContent = key[0] === "b" ? [t.bpm && t.bpm + " BPM", t.tono].filter(Boolean).join(" · ") : t.sub;
   const v = key[0] === "b" ? !t.vendido : !!t.kit; $("#rep-pide").hidden = !v; $("#rep-pide").textContent = t.kit ? "Comprar" : "Pedir";
+  $("#rep").classList.toggle("previa", previa);
   verRep(); sync();
 }
+function completo() { const t = PISTAS[suena]; if (!t) return; tocar(suena, 0); location.hash = "beat-" + t.id; }
 // arranca unos segundos antes de la mejor parte y sube el volumen de a poco para que no entre de golpe (el iPhone no deja mover el volumen: ahí solo arranca en ese punto)
 let sube = 0;
 function subir(ms) { clearInterval(sube); if (!ms) { audio.volume = 1; return; } const t0 = performance.now(); audio.volume = 0; sube = setInterval(() => { const v = Math.min(1, (performance.now() - t0) / ms); audio.volume = v * v; if (v >= 1) clearInterval(sube); }, 40); }
@@ -337,7 +342,7 @@ document.addEventListener("click", e => {
   if (e.target === $("#velo")) return cerrar();
   const t = e.target.closest("[data-play],[data-pedir],[data-kit],[data-curso],[data-abre],[data-gen],[data-limpiar],[data-lic],[data-sigue],[data-pagar],[data-licencias],[data-paypal],[data-enviar],[data-reintentar],[data-cerrar],[data-copia],[data-arte],.onda"); if (!t) return;
   const d = t.dataset;
-  if (d.play !== undefined) tocar(d.play);
+  if (d.play !== undefined) tocar(d.play, undefined, !!t.closest("#carta"));
   else if (d.pedir !== undefined) pedir(d.pedir);
   else if (d.kit !== undefined) pedirKit(d.kit);
   else if (d.curso !== undefined) irCurso(+d.curso);
@@ -358,6 +363,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); atrapar(e); });
 $("#rep-play").addEventListener("click", () => suena && tocar(suena));
+if ($("#rep-todo")) $("#rep-todo").addEventListener("click", completo);
 $("#rep-pide").addEventListener("click", () => { const t = PISTAS[suena]; if (t) t.kit ? pedirKit(t.kit.id) : pedir(suena); });
 
 /* links: #beat-<id> (los de YouTube) y secciones */
