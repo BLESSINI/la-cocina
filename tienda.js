@@ -16,7 +16,7 @@ const bonito = n => { n = String(n).trim(); return n.length > 3 && n === n.toUpp
 
 const C = Object.assign({}, window.CONFIG_TECNICO || {}, { paypal: P.paypal || "https://paypal.me/HEYBLESS", ig: R.instagram || "prod.bless",
   pct: +(P.comisionPorcentaje ?? 0.054), fija: +(P.comisionFija ?? 0.30) });
-// descuento solo para la Exclusiva, los beats a medida y Mix & Master (se prende y apaga en Pages CMS). Mientras está prendido, el 2x1 descansa
+// descuento solo para la Exclusiva, los beats personalizados y Mix & Master (se prende y apaga en Pages CMS). Mientras está prendido, el 2x1 descansa
 const DESC = T.descuento && T.descuento.activo && +T.descuento.porcentaje > 0 && +T.descuento.porcentaje < 100 ? { ...T.descuento, pct: +T.descuento.porcentaje } : null;
 const mitad = n => DESC ? Math.round(n * (100 - DESC.pct)) / 100 : n;
 const rebaja = l => l.exclusiva ? mitad(+l.precio) : +l.precio;
@@ -118,7 +118,7 @@ function pintarInicio() {
      <div class="lic-group exc">${ESTRELLA(DESC ? `${DESC.pct}%` : PROMO ? "2x1" : "Única<br>venta")}<div><h3>Licencia exclusiva</h3>${LIC.filter(l => l.exclusiva).map(lic).join("")}</div></div></div>`;
   const desde = n => `Desde ${DESC ? `<s>${usd(n)}</s> ` : ""}${usd(mitad(n))}`;
   const cotiza = `<div class="ac"><a class="btn" href="${IG}" target="_blank" rel="noopener">Cotizar por Instagram</a></div>`;
-  $("#medida").innerHTML = `<div class="im rv">${WORKS.map(tema).join("")}</div><div class="rv"><h2>Beats a medida</h2><p class="pr">${desde(+PERS.desde || 0)}</p><p>Un beat hecho desde cero para tu canción.</p><p class="nota">${esc(seguido(PERS.incluye || []))}.</p>${cotiza}</div>`;
+  $("#medida").innerHTML = `<div class="im rv">${WORKS.map(tema).join("")}</div><div class="rv"><h2>Beats personalizados</h2><p class="pr">${desde(+PERS.desde || 0)}</p><p>Un beat hecho desde cero para tu canción.</p><p class="nota">${esc(seguido(PERS.incluye || []))}.</p>${cotiza}</div>`;
   $("#mix").innerHTML = `<div class="im rv">${MIXW.map(tema).join("")}</div><div class="rv"><h2>Mix &amp; Master</h2>${+MM.desde ? `<p class="pr">${desde(+MM.desde)}</p>` : ""}<p>${esc(MM.descripcion || "")}</p><p class="nota">${esc(seguido(MM.incluye || []))}.</p>${cotiza}</div>`;
   const k = KITS[0]; $("#kits").hidden = !k;
   if (k) $("#kit").innerHTML = `<div class="im rv"><img src="${esc(k.portada)}" alt="Portada de ${esc(k.nombre)}" loading="lazy" width="900" height="900"></div><div class="rv"><h2>Drum Kit</h2><p class="pr">${esc(k.nombre)}, ${usd(k.precio)}</p><p>${esc(k.descripcion || "")}</p><div class="ac"><button class="btn" data-kit="${esc(k.id)}">Comprar</button><a class="btn claro" href="drumkits.html">Escuchar los sonidos</a></div></div>`;
@@ -363,7 +363,7 @@ addEventListener("hashchange", () => { if (abierta()) cerrar(); ruta(); });
 /* ---------- arranque ---------- */
 if (DESC && PAGE === "inicio") {
   const d = document.createElement("div"); d.className = "oferta"; d.setAttribute("role", "note");
-  d.innerHTML = `<b>${DESC.pct}% de descuento</b><span>${esc(DESC.texto || "En Licencia Exclusiva, Beats a medida y Mix & Master.")}</span>`;
+  d.innerHTML = `<b>${DESC.pct}% de descuento</b><span>${esc(DESC.texto || "En Licencia Exclusiva, Beats personalizados y Mix & Master.")}</span>`;
   document.body.prepend(d);
 }
 $("#anio").textContent = new Date().getFullYear();
