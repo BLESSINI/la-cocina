@@ -1,12 +1,12 @@
 {
   "promo": {
-    "activa": false,
+    "activa": true,
     "titulo": "2x1 en Exclusivas",
     "lema": "Pide una exclusiva y el segundo plato va por cuenta de la casa.",
     "detalle": "Compra la Licencia Exclusiva de un beat y elige de regalo un beat del Remate del Chef (WAV sin tag, venta como productor fantasma)."
   },
   "descuento": {
-    "activo": true,
+    "activo": false,
     "porcentaje": 50
   },
   "secciones": [
